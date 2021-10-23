@@ -12,7 +12,6 @@
         <result column="history" property="history" />
         <result column="content" property="content" />
         <result column="ingredient" property="ingredient" />
-        <result column="nutrition" property="nutrition" />
         <result column="create_time" property="createTime" />
         <result column="likes" property="likes" />
     </resultMap>
@@ -21,5 +20,8 @@
     <sql id="Base_Column_List">
         id, title, image, user_id, username, history, content, ingredient, nutrition, create_time, likes
     </sql>
+    <select id="selectByUserId" resultType="com.weiyun.food.pojo.Post">
+        select * from post by user_id = #{id}
+    </select>
 
 </mapper>

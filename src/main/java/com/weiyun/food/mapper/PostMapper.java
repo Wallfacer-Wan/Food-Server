@@ -3,6 +3,8 @@ package com.weiyun.food.mapper;
 import com.weiyun.food.pojo.Post;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
+import java.util.List;
+
 /**
  * <p>
  *  Mapper 接口
@@ -13,4 +15,5 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  */
 public interface PostMapper extends BaseMapper<Post> {
 
+    List<Post> selectByUserId(int id);
 }

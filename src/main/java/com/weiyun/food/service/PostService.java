@@ -6,6 +6,8 @@ import com.weiyun.food.pojo.PostVo;
 import com.weiyun.food.pojo.RespBean;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+
 /**
  * <p>
  *  服务类
@@ -18,4 +20,7 @@ public interface PostService extends IService<Post> {
 
     RespBean postArticle(PostVo postVo);
 
+    PostVo getArticleById(int id);
+
+    List<PostVo> getArticleByUserId(int id);
 }

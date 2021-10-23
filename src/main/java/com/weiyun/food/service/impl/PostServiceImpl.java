@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -46,5 +47,23 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements Po
         });
         measureMapper.insertForeach(measures);
         return RespBean.success("发布成功");
+    }
+
+    @Override
+    public PostVo getArticleById(int id) {
+        Post post = postMapper.selectById(id);
+        List<Measure> measures = measureMapper.selectByPostId(post.getId());
+        return new PostVo(post,measures);
+    }
+
+    @Override
+    public List<PostVo> getArticleByUserId(int id) {
+        List<Post> posts = postMapper.selectByUserId(id);
+        List<PostVo> postVos;
+        postVos = posts.stream().map(post -> {
+            List<Measure> measures = measureMapper.selectByPostId(post.getId());
+            return new PostVo(post,measures);
+        }).collect(Collectors.toList());
+        return postVos;
     }
 }

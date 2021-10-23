@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+
 /**
  * <p>
  *  前端控制器
@@ -37,9 +39,18 @@ public class PostController {
         return postService.postArticle(postVo);
     }
 
-//    @GetMapping("/getArticle")
-//    @ApiOperation("上传文章")
-//    public RespBean postArticle(){
-//    }
+    @GetMapping("/getArticle/{id}")
+    @ApiOperation("通过文章id获取文章")
+    public RespBean getArticleById(@PathVariable("id")int id){
+        PostVo postVo = postService.getArticleById(id);
+        return RespBean.success(postVo);
+    }
+
+    @GetMapping("/getUserArticle/{id}")
+    @ApiOperation("通过用户id获取文章")
+    public RespBean getArticleByUserId(@PathVariable("id")int id){
+        List<PostVo> postVos = postService.getArticleByUserId(id);
+        return RespBean.success(postVos);
+    }
 
 }
