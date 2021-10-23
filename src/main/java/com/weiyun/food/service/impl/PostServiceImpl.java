@@ -66,4 +66,15 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements Po
         }).collect(Collectors.toList());
         return postVos;
     }
+
+    @Override
+    public List<PostVo> getArticleByType(int type) {
+        List<Post> posts = postMapper.selectByType(type);
+        List<PostVo> postVos;
+        postVos = posts.stream().map(post -> {
+            List<Measure> measures = measureMapper.selectByPostId(post.getId());
+            return new PostVo(post,measures);
+        }).collect(Collectors.toList());
+        return postVos;
+    }
 }

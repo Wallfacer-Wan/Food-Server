@@ -23,5 +23,8 @@
     <select id="selectByUserId" resultType="com.weiyun.food.pojo.Post">
         select * from post by user_id = #{id}
     </select>
+    <select id="selectByType" resultType="com.weiyun.food.pojo.Post">
+        select * from post by `type` = #{type}
+    </select>
 
 </mapper>

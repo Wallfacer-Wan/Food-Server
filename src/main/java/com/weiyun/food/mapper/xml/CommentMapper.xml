@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.weiyun.food.mapper.CommentMapper">
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.weiyun.food.pojo.Comment">
+        <id column="id" property="id" />
+        <result column="nickname" property="nickname" />
+        <result column="user_id" property="userId" />
+        <result column="post_id" property="postId" />
+        <result column="content" property="content" />
+        <result column="parent_id" property="parentId" />
+    </resultMap>
+    <select id="selectByPostId" resultType="com.weiyun.food.pojo.Comment">
+        select * from comment where post_id = #{id}
+    </select>
+    <select id="selectByParentId" resultType="com.weiyun.food.pojo.Comment">
+        select * from comment where parent_id = #{id}
+    </select>
+</mapper>

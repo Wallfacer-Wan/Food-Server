@@ -16,4 +16,6 @@ import java.util.List;
 public interface PostMapper extends BaseMapper<Post> {
 
     List<Post> selectByUserId(int id);
+
+    List<Post> selectByType(int type);
 }

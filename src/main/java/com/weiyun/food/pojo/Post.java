@@ -57,5 +57,7 @@ public class Post implements Serializable {
     @ApiModelProperty(value = "点赞数")
     private Integer likes;
 
+    @ApiModelProperty(value = "文章类型")
+    private Integer type;
 
 }

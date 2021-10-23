@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * <p>
- *  Ç°¶Ë¿ØÖÆÆ÷
+ *  å‰ç«¯æ§åˆ¶å™¨
  * </p>
  *
  * @author jie
@@ -27,29 +27,33 @@ import java.util.List;
 @RequestMapping("/post")
 public class PostController {
 
-
     @Autowired
     private PostService postService;
 
-
-
     @PostMapping("/postArticle")
-    @ApiOperation("ÉÏ´«ÎÄÕÂ")
+    @ApiOperation("ä¸Šä¼ æ–‡ç« ")
     public RespBean postArticle(@RequestBody PostVo postVo){
         return postService.postArticle(postVo);
     }
 
     @GetMapping("/getArticle/{id}")
-    @ApiOperation("Í¨¹ıÎÄÕÂid»ñÈ¡ÎÄÕÂ")
+    @ApiOperation("é€šè¿‡æ–‡ç« idè·å–æ–‡ç« ")
     public RespBean getArticleById(@PathVariable("id")int id){
         PostVo postVo = postService.getArticleById(id);
         return RespBean.success(postVo);
     }
 
     @GetMapping("/getUserArticle/{id}")
-    @ApiOperation("Í¨¹ıÓÃ»§id»ñÈ¡ÎÄÕÂ")
+    @ApiOperation("é€šè¿‡ç”¨æˆ·idè·å–æ–‡ç« ")
     public RespBean getArticleByUserId(@PathVariable("id")int id){
         List<PostVo> postVos = postService.getArticleByUserId(id);
+        return RespBean.success(postVos);
+    }
+
+    @GetMapping("/getTypeArticle/{type}")
+    @ApiOperation("é€šè¿‡ç”¨æˆ·idè·å–æ–‡ç« ")
+    public RespBean getArticleByType(@PathVariable("type")int type){
+        List<PostVo> postVos = postService.getArticleByType(type);
         return RespBean.success(postVos);
     }
 

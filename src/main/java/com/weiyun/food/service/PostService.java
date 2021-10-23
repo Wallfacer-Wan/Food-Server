@@ -23,4 +23,6 @@ public interface PostService extends IService<Post> {
     PostVo getArticleById(int id);
 
     List<PostVo> getArticleByUserId(int id);
+
+    List<PostVo> getArticleByType(int type);
 }
