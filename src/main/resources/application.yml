@@ -1,0 +1,52 @@
+server:
+
+  port: 8081
+
+spring:
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 1000MB
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://120.79.220.182:3306/food?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: abc987
+    hikari:
+
+      pool-name: DateHikariCP
+
+      minimum-idle: 5
+
+      idle-timeout: 180000
+
+      maximum-pool-size: 10
+
+      auto-commit: true
+
+      max-lifetime: 1800000
+
+      connection-timeout: 30000
+
+
+
+mybatis-plus:
+
+  mapper-locations: classpath*:/mapper/*Mapper.xml
+
+  type-aliases-package: com.weiyun.pojo
+
+
+logging:
+  level:
+    com.jie.mapper: debug
+
+
+aliyun:
+  endPoint: oss-cn-shenzhen.aliyuncs.com
+  urlPrefix: http://oss-cn-shenzhen.aliyuncs.com
+  accessKeyId: ${ALIYUN_ACCESS_KEY_ID:}
+  accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET:}
+  bucketName: weiyunjie
+
