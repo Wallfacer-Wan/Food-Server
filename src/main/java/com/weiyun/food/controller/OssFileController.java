@@ -21,15 +21,17 @@ public class OssFileController {
     private AliyunOSSServiceImpl ossService;
 
 
-    @ApiOperation(value = "文件上传")
+    @ApiOperation(value = "封面，步骤图片上传")
     @PostMapping("/upload")
-    public RespBean upload(@RequestParam("file") MultipartFile file) {
+    public String upload(@RequestParam("file") MultipartFile file) {
+
            return ossService.upload(file);
+
         }
 
 
     @ApiOperation(value = "多文件上传")
-    @PostMapping("/uploads")
+//    @PostMapping("/uploads")
     public RespBean uploads(@RequestParam("file") MultipartFile[] file) {
         return ossService.uploads(file);
     }

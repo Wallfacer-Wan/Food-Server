@@ -13,7 +13,7 @@ import org.springframework.stereotype.Controller;
  * @author jie
  * @since 2021-10-22
  */
-@Controller
+//@Controller
 @RequestMapping("/measure")
 public class MeasureController {
 

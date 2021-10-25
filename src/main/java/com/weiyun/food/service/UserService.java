@@ -1,11 +1,9 @@
 package com.weiyun.food.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.weiyun.food.pojo.RespBean;
 import com.weiyun.food.pojo.User;
-import com.baomidou.mybatisplus.extension.service.IService;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
@@ -18,5 +16,6 @@ import java.io.IOException;
  */
 public interface UserService extends IService<User> {
 
- public RespBean register(User user) throws IOException;
+  RespBean register(User user) throws IOException;
+  User selectByUsername(String username);
 }

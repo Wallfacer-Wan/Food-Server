@@ -1,6 +1,12 @@
 package com.weiyun.food.pojo;
 
+import com.alibaba.fastjson.JSON;
+import com.google.gson.JsonObject;
 import lombok.Data;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * @Description:
@@ -15,4 +21,5 @@ public class Comment {
     private Integer postId;
     private String content;
     private Integer parentId;
+
 }

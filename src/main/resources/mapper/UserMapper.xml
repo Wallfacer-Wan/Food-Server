@@ -17,5 +17,8 @@
     <sql id="Base_Column_List">
         id, username, password, nickname, image, token, create_time
     </sql>
+    <select id="selectByUsername" resultType="com.weiyun.food.pojo.User">
+        select id,username,nickname from user where username = #{username}
+    </select>
 
 </mapper>

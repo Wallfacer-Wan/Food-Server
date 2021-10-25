@@ -19,10 +19,6 @@ public class RespBean {
         return new RespBean(200,message,null);
     }
 
-    public static RespBean success(Object obj){
-        return new RespBean(200,"",obj);
-    }
-
     /**
      * 成功返回结果
      */

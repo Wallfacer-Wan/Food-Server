@@ -21,10 +21,20 @@
         id, title, image, user_id, username, history, content, ingredient, nutrition, create_time, likes
     </sql>
     <select id="selectByUserId" resultType="com.weiyun.food.pojo.Post">
-        select * from post by user_id = #{id}
+        select * from post where user_id = #{id}
     </select>
     <select id="selectByType" resultType="com.weiyun.food.pojo.Post">
-        select * from post by `type` = #{type}
+        select * from post where `type` = #{type}
+    </select>
+    <select id="selectAllBriefs" resultType="com.weiyun.food.pojo.Post">
+        select id ,title,image,user_id,username
+        from  post
+        order by id desc
+    </select>
+    <select id="selectByTitle" resultType="com.weiyun.food.pojo.Post">
+        select id,title,image,user_id,username
+        from  post
+        where title like #{title}
     </select>
 
 </mapper>

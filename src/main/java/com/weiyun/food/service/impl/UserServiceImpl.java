@@ -2,16 +2,16 @@ package com.weiyun.food.service.impl;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.weiyun.food.mapper.UserMapper;
 import com.weiyun.food.pojo.RespBean;
 import com.weiyun.food.pojo.User;
-import com.weiyun.food.mapper.UserMapper;
 import com.weiyun.food.service.UserService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.weiyun.food.utils.CheckSumBuilder;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.NameValuePair;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.DefaultHttpClient;
 import org.apache.http.message.BasicNameValuePair;
@@ -75,5 +75,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setAttention(0);
         userMapper.insert(user);
         return RespBean.success("注册成功");
+    }
+
+    @Override
+    public User selectByUsername(String username) {
+        return userMapper.selectByUsername(username);
     }
 }

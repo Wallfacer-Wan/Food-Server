@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequestMapping("/text")
-@RestController
+//@RestController
 public class TextController {
 
     @RequestMapping("/hello")

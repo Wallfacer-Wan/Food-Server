@@ -1,10 +1,9 @@
 package com.weiyun.food.service;
 
-import com.weiyun.food.pojo.Post;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.weiyun.food.pojo.Post;
 import com.weiyun.food.pojo.PostVo;
 import com.weiyun.food.pojo.RespBean;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -25,4 +24,9 @@ public interface PostService extends IService<Post> {
     List<PostVo> getArticleByUserId(int id);
 
     List<PostVo> getArticleByType(int type);
+
+    List<Post> getBriefs();
+
+    List<Post> search(String title);
+
 }

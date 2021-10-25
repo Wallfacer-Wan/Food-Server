@@ -14,20 +14,34 @@ spring:
     username: root
     password: abc987
     hikari:
-
       pool-name: DateHikariCP
-
       minimum-idle: 5
-
       idle-timeout: 180000
-
       maximum-pool-size: 10
-
       auto-commit: true
-
       max-lifetime: 1800000
-
       connection-timeout: 30000
+  redis:
+    host: 120.79.220.182
+    port: 6379
+    database: 2
+    password: abc987
+  kafka:
+    # Kafka服务地址
+    bootstrap-servers: 120.79.220.182:9092
+    consumer:
+      # 指定一个默认的组名
+      group-id: consumer-food
+      #序列化反序列化
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-serializer: org.apache.kafka.common.serialization.StringDeserializer
+      # 批量抓取
+      batch-size: 65536
+      # 缓存容量
+      buffer-memory: 524288
 
 
 
