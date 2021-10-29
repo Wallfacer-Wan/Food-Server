@@ -12,7 +12,6 @@ import java.util.List;
 @AllArgsConstructor
 @ApiModel(value="PostVo对象", description="")
 public class PostVo {
-
     private Post post;
     private List<Measure> measures;
 

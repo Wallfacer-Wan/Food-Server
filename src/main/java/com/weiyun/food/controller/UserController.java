@@ -68,7 +68,8 @@ public class UserController {
         }
         if(!users.isEmpty()){
             if((users.get(0).getPassword()).equals(password)){
-                return RespBean.success("登录成功,token:"+users.get(0).getToken());
+                users.get(0).setPassword(null);
+                return RespBean.success("登录成功",users.get(0));
             }else {
                 return RespBean.error("密码错误");
             }

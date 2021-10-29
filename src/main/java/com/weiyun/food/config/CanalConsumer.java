@@ -21,17 +21,17 @@ public class CanalConsumer {
     private String PREFIX = "article:";
 
 
-    @KafkaListener(topicPartitions = {@TopicPartition(topic = "article-topic", partitions = {"0"})}, groupId = "house-consumer-group")
+    @KafkaListener(topicPartitions = {@TopicPartition(topic = "article-topic", partitions = {"0"})}, groupId = "consumer-group")
     public void partition1(ConsumerRecord<?, ?> record) {
         receive(record);
     }
 
-    @KafkaListener(topicPartitions = {@TopicPartition(topic = "article-topic", partitions = {"1"})}, groupId = "house-consumer-group")
+    @KafkaListener(topicPartitions = {@TopicPartition(topic = "article-topic", partitions = {"1"})}, groupId = "consumer-group")
     public void partition2(ConsumerRecord<?, ?> record) {
         receive(record);
     }
 
-    @KafkaListener(topicPartitions = {@TopicPartition(topic = "article-topic", partitions = {"2"})}, groupId = "house-consumer-group")
+    @KafkaListener(topicPartitions = {@TopicPartition(topic = "article-topic", partitions = {"2"})}, groupId = "consumer-group")
     public void partition3(ConsumerRecord<?, ?> record) {
         receive(record);
     }

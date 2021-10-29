@@ -38,7 +38,7 @@ public class Post implements Serializable {
     private Integer userId;
 
     @ApiModelProperty(value = "发贴者昵称")
-    private String username;
+    private String nickname;
 
     @ApiModelProperty(value = "故事")
     private String history;

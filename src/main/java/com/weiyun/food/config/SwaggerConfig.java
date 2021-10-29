@@ -33,7 +33,7 @@ public class SwaggerConfig {
                 .title("美食接口文档")
                 .description("美食接口文档")
                 .contact(new Contact("xxxx"
-                        ," localhost:8081/swagger-ui.html",
+                        ,"localhost:8081/swagger-ui.html",
                         "xx@qq.com"))
                 .version("1.0")
                 .build();
