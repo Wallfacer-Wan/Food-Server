@@ -1,19 +1,17 @@
 package com.weiyun.food.service.impl;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.weiyun.food.mapper.MeasureMapper;
 import com.weiyun.food.mapper.PostMapper;
-import com.weiyun.food.pojo.Measure;
-import com.weiyun.food.pojo.Post;
-import com.weiyun.food.pojo.PostVo;
-import com.weiyun.food.pojo.RespBean;
+import com.weiyun.food.pojo.*;
 import com.weiyun.food.service.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -53,7 +51,9 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements Po
     public PostVo getArticleById(int id) {
         Post post = postMapper.selectById(id);
         List<Measure> measures = measureMapper.selectByPostId(post.getId());
-        return new PostVo(post,measures);
+        PostVo postVo = new PostVo(post, measures);
+        postVo.setIngredients(getIngredientsByJson(post.getIngredient()));
+        return postVo;
     }
 
     @Override
@@ -62,7 +62,9 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements Po
         List<PostVo> postVos;
         postVos = posts.stream().map(post -> {
             List<Measure> measures = measureMapper.selectByPostId(post.getId());
-            return new PostVo(post,measures);
+            PostVo postVo = new PostVo(post, measures);
+            postVo.setIngredients(getIngredientsByJson(post.getIngredient()));
+            return postVo;
         }).collect(Collectors.toList());
         return postVos;
     }
@@ -73,7 +75,9 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements Po
         List<PostVo> postVos;
         postVos = posts.stream().map(post -> {
             List<Measure> measures = measureMapper.selectByPostId(post.getId());
-            return new PostVo(post,measures);
+            PostVo postVo = new PostVo(post, measures);
+            postVo.setIngredients(getIngredientsByJson(post.getIngredient()));
+            return postVo;
         }).collect(Collectors.toList());
         return postVos;
     }
@@ -85,5 +89,17 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements Po
 
     public List<Post> search(String name){
         return postMapper.selectByTitle("%"+name+"%");
+    }
+
+    private List<Ingredient> getIngredientsByJson(String json){
+        Map<String,String> map = JSONObject.parseObject(json, Map.class);
+        List<Ingredient> ingredientList = new ArrayList<>();
+        for (Map.Entry<String,String> entry: map.entrySet()){
+            Ingredient ingredients = new Ingredient();
+            ingredients.setName(entry.getKey());
+            ingredients.setAmount(entry.getValue());
+            ingredientList.add(ingredients);
+        }
+        return ingredientList;
     }
 }

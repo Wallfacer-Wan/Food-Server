@@ -5,6 +5,7 @@ import com.weiyun.food.pojo.RespBean;
 import com.weiyun.food.pojo.User;
 
 import java.io.IOException;
+import java.util.List;
 
 /**
  * <p>
@@ -18,4 +19,5 @@ public interface UserService extends IService<User> {
 
   RespBean register(User user) throws IOException;
   User selectByUsername(String username);
+  List<User> getFans(Integer id);
 }

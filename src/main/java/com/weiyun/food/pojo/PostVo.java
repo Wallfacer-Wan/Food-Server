@@ -9,10 +9,14 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 @ApiModel(value="PostVo对象", description="")
 public class PostVo {
     private Post post;
     private List<Measure> measures;
+    private List<Ingredient> ingredients;
 
+    public PostVo(Post post, List<Measure> measures) {
+        this.post = post;
+        this.measures = measures;
+    }
 }

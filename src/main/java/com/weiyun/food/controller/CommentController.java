@@ -25,16 +25,21 @@ public class CommentController {
     private CommentServiceImpl commentService;
 
     @PostMapping("/add")
-
     public RespBean addComment(@ApiParam(value = "parentId为被评论的评论id 直接评论文章不用填")
                                    @RequestBody Comment comment){
         commentService.addComment(comment);
         return RespBean.success("comment",comment);
     }
 
-    @PostMapping("/getPostComment/{id}")
+    @GetMapping("/getPostComment/{id}")
     public RespBean getCommentByPostId(@PathVariable("id")int id){
         List<CommentVo> comments =  commentService.getCommentByPostId(id);
         return RespBean.success("comments",comments);
+    }
+
+    @PostMapping("/getMyComment" )
+    @ApiOperation("获取别人给自己的评论")
+    public RespBean getMyComment(@RequestParam("userId") String userId){
+        return commentService.getMyComment(userId);
     }
 }
