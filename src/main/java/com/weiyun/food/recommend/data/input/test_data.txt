@@ -122,6 +122,7 @@
 1,11,like
 14,2,like
 14,8,like
+16,8,like
 9,7,like
 36,8,like
 11,8,like
@@ -163,6 +164,7 @@
 17,8,collect
 7,8,collect
 2,8,collect
+16,8,collect
 4,8,collect
 4,2,collect
 4,7,collect
@@ -199,6 +201,7 @@
 20,5,coin
 9,7,coin
 9,9,coin
+16,8,coin
 10,5,coin
 12,8,coin
 12,2,coin
