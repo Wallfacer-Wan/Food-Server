@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * <p>
- *  服务类
+ * 服务类
  * </p>
  *
  * @author jie
@@ -25,8 +25,16 @@ public interface PostService extends IService<Post> {
 
     List<PostVo> getArticleByType(int type);
 
-    List<Post> getBriefs();
+    List<Post> getAllBriefs();
+
+    List<Post> getBriefs(int id,int num);
 
     List<Post> search(String title);
+
+    void deleteArticle(int id);
+
+    List<Post> recommend(int id);
+
+    List<Post> rank();
 
 }

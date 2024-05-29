@@ -1,0 +1,1 @@
+POST http://localhost:8081/food/user/login?username=12345&password=12345

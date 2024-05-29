@@ -10,14 +10,7 @@ import io.swagger.models.auth.In;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-/**
- * <p>
- * 
- * </p>
- *
- * @author jie
- * @since 2021-10-20
- */
+
 @Data
 @EqualsAndHashCode(callSuper = false)
 @ApiModel(value="User对象", description="")
@@ -40,12 +33,13 @@ public class User implements Serializable {
 
     @ApiModelProperty(value = "粉丝数")
     private Integer fan;
+
     @ApiModelProperty(value = "关注数")
     private Integer attention;
+
     @ApiModelProperty(value = "登录token")
     private String token;
 
     private Date createTime;
-
 
 }

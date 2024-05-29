@@ -9,6 +9,7 @@
         <result column="image" property="image" />
         <result column="user_id" property="userId" />
         <result column="nickname" property="nickname" />
+        <result column="username" property="username"/>
         <result column="history" property="history" />
         <result column="content" property="content" />
         <result column="ingredient" property="ingredient" />
@@ -18,7 +19,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, title, image, user_id, nickname, history, content, ingredient, nutrition, create_time, likes
+        id, title, image, user_id,username, nickname, history, content, ingredient, nutrition, create_time, likes
     </sql>
     <select id="selectByUserId" resultType="com.weiyun.food.pojo.Post">
         select * from post where user_id = #{id}
@@ -27,14 +28,20 @@
         select * from post where `type` = #{type}
     </select>
     <select id="selectAllBriefs" resultType="com.weiyun.food.pojo.Post">
-        select id ,title,image,user_id,nickname
+        select id ,title,image,user_id,nickname,username
         from  post
         order by id desc
     </select>
     <select id="selectByTitle" resultType="com.weiyun.food.pojo.Post">
-        select id,title,image,user_id,nickname
+        select id,title,image,user_id,nickname,username,likes
         from  post
         where title like #{title}
+    </select>
+    <select id="selectBriefs" resultType="com.weiyun.food.pojo.Post">
+        select id ,title,image,user_id,nickname,username,likes,content
+        from  post
+        order by id desc
+        limit #{offset} ,#{limit}
     </select>
 
 </mapper>

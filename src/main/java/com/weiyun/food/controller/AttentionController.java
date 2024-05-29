@@ -10,11 +10,9 @@ import com.weiyun.food.service.impl.AttentionServiceImpl;
 import com.weiyun.food.service.impl.UserServiceImpl;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,8 +24,9 @@ import java.util.List;
  * @author jie
  * @since 2021-10-29
  */
-@Controller
-//@RequestMapping("/attention")
+@RestController
+@RequestMapping("/attention")
+@CrossOrigin
 public class AttentionController {
 
     @Autowired
@@ -38,10 +37,10 @@ public class AttentionController {
 
     @ApiOperation("关注")
     @PostMapping("/add")
-    public RespBean addAttention(@RequestParam("accid") Integer accid,@RequestParam("userId") Integer userId){
+    public RespBean addAttention(@RequestParam("fanId") Integer accid,@RequestParam("attentionId") Integer attentionId){
         Attention attention = new Attention();
         attention.setFanId(accid);
-        attention.setAttentionId(userId);
+        attention.setAttentionId(attentionId);
         if(attentionService.save(attention)){
             return RespBean.success("关注成功");
         }else {
@@ -50,9 +49,17 @@ public class AttentionController {
     }
 
     @ApiOperation("获取自己的粉丝")
-    @GetMapping("getFans")
-    public List<User> getFansById(@RequestParam("userId") Integer userId ){
-
-        return userService.getFans(userId);
+    @GetMapping("/getFans/{userId}")
+    public RespBean getFansById(@PathVariable("userId") Integer userId ){
+        List<User> fans = attentionService.getFans(userId);
+        return RespBean.success("fan",fans);
     }
+
+    @ApiOperation("获取我关注的人")
+    @GetMapping("/getAttentions/{userId}")
+    public RespBean getAttentionById(@PathVariable("userId") Integer userId ){
+        List<User> attention = attentionService.getAttentions(userId);
+        return RespBean.success("attention",attention);
+    }
+
 }

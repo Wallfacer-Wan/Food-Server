@@ -1,0 +1,8 @@
+POST http://localhost:8081/food/user/register
+Content-Type: application/json
+
+{
+  "username": "12345dd",
+  "password": "12345dd",
+  "nickname": "mi"
+}

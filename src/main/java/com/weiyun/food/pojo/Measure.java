@@ -35,8 +35,6 @@ public class Measure implements Serializable {
     private String picture;
 
     @ApiModelProperty(value = "文章id")
-    @JsonIgnore
     private Integer postId;
-
 
 }

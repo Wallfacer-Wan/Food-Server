@@ -26,11 +26,18 @@
             #{item.number},
             #{item.content},
             #{item.picture},
-            #{item.post_id},
+            #{item.postId}
             )
         </foreach>
     </insert>
     <select id="selectByPostId" resultType="com.weiyun.food.pojo.Measure">
         select * from measure where post_id = #{id}
     </select>
+
+    <delete id="deleteByPostId">
+        delete
+        from measure
+        where post_id = #{id}
+    </delete>
+
 </mapper>

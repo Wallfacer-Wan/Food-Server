@@ -1,9 +1,9 @@
 package com.weiyun.food.service.impl;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.weiyun.food.mapper.MeasureMapper;
 import com.weiyun.food.pojo.Measure;
-import com.weiyun.food.service.MeasureService;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,6 +15,6 @@ import org.springframework.stereotype.Service;
  * @since 2021-10-22
  */
 @Service
-public class MeasureServiceImpl extends ServiceImpl<MeasureMapper, Measure> implements MeasureService {
+public class MeasureServiceImpl extends ServiceImpl<MeasureMapper, Measure> implements IService<Measure> {
 
 }

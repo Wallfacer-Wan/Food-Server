@@ -1,0 +1,74 @@
+{
+  "data": [
+    {
+      "id": "14",
+      "title": "aa",
+      "image": null,
+      "user_id": null,
+      "username": null,
+      "nickname": "b",
+      "history": null,
+      "content": null,
+      "ingredient": null,
+      "likes": null,
+      "type": null,
+      "create_time": null
+    },
+    {
+      "id": "15",
+      "title": "bb",
+      "image": null,
+      "user_id": null,
+      "username": null,
+      "nickname": "b",
+      "history": null,
+      "content": null,
+      "ingredient": null,
+      "likes": null,
+      "type": null,
+      "create_time": null
+    }
+  ],
+  "database": "food",
+  "es": 1697994730000,
+  "gtid": "",
+  "id": 37,
+  "isDdl": false,
+  "mysqlType": {
+    "id": "int",
+    "title": "varchar(200)",
+    "image": "varchar(200)",
+    "user_id": "int",
+    "username": "varchar(50)",
+    "nickname": "varchar(50)",
+    "history": "varchar(1000)",
+    "content": "varchar(200)",
+    "ingredient": "varchar(200)",
+    "likes": "int",
+    "type": "int",
+    "create_time": "datetime"
+  },
+  "old": null,
+  "pkNames": [
+    "id"
+  ],
+  "sql": "",
+  "sqlType": {
+    "id": 4,
+    "title": 12,
+    "image": 12,
+    "user_id": 4,
+    "username": 12,
+    "nickname": 12,
+    "history": 12,
+    "content": 12,
+    "ingredient": 12,
+    "likes": 4,
+    "type": 4,
+    "create_time": 93
+  },
+  "table": "post",
+  "ts": 1697994730374,
+  "type": "DELETE"
+}
+

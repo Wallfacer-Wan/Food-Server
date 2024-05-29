@@ -25,15 +25,16 @@ import java.util.Date;
 public class LiveServiceImpl implements LiveService {
     @Override
     public RespBean createLive(String liveName) throws IOException {
-        DefaultHttpClient httpClient = new DefaultHttpClient();
-        String url = "https://vcloud.163.com/app/channel/create";
-        HttpPost httpPost = new HttpPost(url);
 
+        String url = "https://vcloud.163.com/app/channel/create";
         String appKey = "a5364e769695f9964eb02f3ca989630e";
         String appSecret = "104360151b8d";
         String nonce = "123456";
         String curTime = String.valueOf((new Date()).getTime() / 1000L);
         String checkSum = CheckSumBuilder.getCheckSum(appSecret, nonce, curTime);//参考 计算CheckSum的java代码
+
+        DefaultHttpClient httpClient = new DefaultHttpClient();
+        HttpPost httpPost = new HttpPost(url);
 
         // 设置请求的header
         httpPost.addHeader("AppKey", appKey);
@@ -55,21 +56,21 @@ public class LiveServiceImpl implements LiveService {
         // 打印执行结果
         System.out.println(rJson);
 
-
         return RespBean.success("创建成功", rJson);
     }
 
     @Override
     public RespBean deleteLive(String cid) throws IOException {
-        DefaultHttpClient httpClient = new DefaultHttpClient();
         String url = "https://vcloud.163.com/app/channel/delete";
-        HttpPost httpPost = new HttpPost(url);
-
         String appKey = "a5364e769695f9964eb02f3ca989630e";
         String appSecret = "104360151b8d";
         String nonce = "123456";
         String curTime = String.valueOf((new Date()).getTime() / 1000L);
         String checkSum = CheckSumBuilder.getCheckSum(appSecret, nonce, curTime);//参考 计算CheckSum的java代码
+
+        DefaultHttpClient httpClient = new DefaultHttpClient();
+        HttpPost httpPost = new HttpPost(url);
+
         // 设置请求的header
         httpPost.addHeader("AppKey", appKey);
         httpPost.addHeader("Nonce", nonce);
@@ -109,7 +110,7 @@ public class LiveServiceImpl implements LiveService {
         httpPost.addHeader("CurTime", curTime);
         httpPost.addHeader("CheckSum", checkSum);
         httpPost.addHeader("Content-Type", "application/json;charset=utf-8");
-        StringEntity params = new StringEntity("{\"records\":8, \"pnum\":1, \"ofield\": \"ctime\", \"sort\": 0,\"status\": 0}", Consts.UTF_8);
+        StringEntity params = new StringEntity("{\"records\":8, \"pnum\":1, \"ofield\": \"ctime\", \"sort\": 0,\"status\": 1}", Consts.UTF_8);
         httpPost.setEntity(params);
 
         // 执行请求
@@ -123,5 +124,38 @@ public class LiveServiceImpl implements LiveService {
         return RespBean.success("",s);
     }
 
+    public RespBean getPull(String cid) throws IOException {
 
+        String url = "https://vcloud.163.com/app/address";
+        String appKey = "a5364e769695f9964eb02f3ca989630e";
+        String appSecret = "104360151b8d";
+        String nonce = "123456";
+        String curTime = String.valueOf((new Date()).getTime() / 1000L);
+        String checkSum = CheckSumBuilder.getCheckSum(appSecret, nonce, curTime);//参考 计算CheckSum的java代码
+
+        DefaultHttpClient httpClient = new DefaultHttpClient();
+        HttpPost httpPost = new HttpPost(url);
+
+        // 设置请求的header
+        httpPost.addHeader("AppKey", appKey);
+        httpPost.addHeader("Nonce", nonce);
+        httpPost.addHeader("CurTime", curTime);
+        httpPost.addHeader("CheckSum", checkSum);
+        httpPost.addHeader("Content-Type", "application/json;charset=utf-8");
+        // 设置请求的参数
+        JSONObject json = new JSONObject();
+        json.put("cid", cid);
+        StringEntity params = new StringEntity(String.valueOf(json), Consts.UTF_8);
+        httpPost.setEntity(params);
+
+        // 执行请求
+        HttpResponse response = httpClient.execute(httpPost);
+//        HttpEntity entity = response.getEntity();
+//        JSONObject jsonObject = JSONObject.parseObject(String.valueOf(entity));
+//        // 打印执行结果
+        String rjson = EntityUtils.toString(response.getEntity());
+        System.out.println(rjson);
+        Object s = JSON.parse(rjson);
+        return RespBean.success("获取成功",s);
+    }
 }

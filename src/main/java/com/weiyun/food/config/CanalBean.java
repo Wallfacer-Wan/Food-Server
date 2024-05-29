@@ -13,7 +13,7 @@ import java.util.Map;
 @Data
 public class CanalBean {
     //数据
-    private Map<String,String> data;
+    private List<Map<String,String>> data;
     //数据库名称
     private String database;
     private long es;

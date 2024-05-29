@@ -12,4 +12,7 @@ public interface LiveService {
     RespBean deleteLive(String cid) throws IOException;
 
     RespBean getLives() throws IOException;
+
+    RespBean getPull(String cid) throws IOException;
 }
+

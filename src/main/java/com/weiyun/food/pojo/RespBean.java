@@ -19,6 +19,7 @@ public class RespBean {
         return new RespBean(200,message,null);
     }
 
+
     /**
      * 成功返回结果
      */

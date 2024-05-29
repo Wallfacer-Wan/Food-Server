@@ -7,18 +7,15 @@ import com.weiyun.food.service.impl.LiveServiceImpl;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 
 @Api("直播")
 @RestController
 @RequestMapping("/live")
+@CrossOrigin
 public class LiveController {
-
     @Autowired
     private LiveServiceImpl liveService;
     @ApiOperation("创建直播")
@@ -34,8 +31,7 @@ public class LiveController {
 
     }
 
-
-    @ApiOperation("删除")
+    @ApiOperation("删除直播")
     @PostMapping("/deleteLive")
     public RespBean deleteLive(@RequestParam("cid") String cid){
 
@@ -48,8 +44,7 @@ public class LiveController {
 
     }
 
-
-    @ApiOperation("创建直播")
+    @ApiOperation("获取直播列表")
     @PostMapping("/getLives")
     public RespBean createLive(){
 
@@ -60,5 +55,15 @@ public class LiveController {
             return RespBean.error("获取失败");
         }
 
+    }
+    
+    @ApiOperation("获取拉流地址")
+    @PostMapping("getPull")
+    public RespBean getPull(@RequestParam("cid") String cid){
+        try {
+            return liveService.getPull(cid);
+        } catch (IOException e) {
+            return RespBean.error("获取失败，服务器异常");
+        }
     }
 }

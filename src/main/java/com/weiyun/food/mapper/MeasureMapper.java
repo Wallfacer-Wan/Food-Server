@@ -17,4 +17,7 @@ public interface MeasureMapper extends BaseMapper<Measure> {
     void insertForeach(List<Measure> measures);
 
     List<Measure> selectByPostId(Integer id);
+
+    int deleteByPostId(Integer id);
+
 }

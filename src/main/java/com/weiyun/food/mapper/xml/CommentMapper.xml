@@ -9,6 +9,7 @@
         <result column="post_id" property="postId" />
         <result column="content" property="content" />
         <result column="parent_id" property="parentId" />
+        <result column="username" property="username"/>
     </resultMap>
     <resultMap id="getMyComment" type="com.weiyun.food.pojo.CommentVos" extends="BaseResultMap">
         <id column="id" property="id"/>
@@ -16,7 +17,7 @@
         <result column="image" property="posts.image"/>
     </resultMap>
     <select id="selectByPostId" resultType="com.weiyun.food.pojo.Comment">
-        select * from comment where post_id = #{id}
+        select * from comment where post_id = #{id} ORDER BY create_time DESC
     </select>
     <select id="selectByParentId" resultType="com.weiyun.food.pojo.Comment">
         select * from comment where parent_id = #{id}
@@ -26,12 +27,16 @@
         co.id,
         co.post_id,
         co.nickname,
+        co.username,
         co.content,
+        co.user_id,
+        co.create_time,
         po.title,
         po.image
       FROM
         comment co,post po
         where co.post_id=po.id
-        AND co.user_id =#{id}
+        AND po.user_id =#{id}
+        ORDER BY co.create_time DESC
   </select>
 </mapper>

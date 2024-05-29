@@ -8,6 +8,7 @@ import com.weiyun.food.service.CommentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,17 +27,22 @@ public class CommentServiceImpl implements CommentService {
         commentMapper.insert(comment);
     }
 
-    public List<CommentVo> getCommentByPostId(int postId){
+    public List<CommentVo> getCommentByPostId(int postId) {
         List<Comment> comments = commentMapper.selectByPostId(postId);
-       return comments.stream().map(comment -> {
+
+        List<CommentVo> commentsVo = new ArrayList<CommentVo>();
+        for (Comment comment : comments) {
             List<Comment> childComment = commentMapper.selectByParentId(comment.getId());
-            return new CommentVo(comment,childComment);
-        }).collect(Collectors.toList());
+            if (comment.getParentId() == 0) {
+                commentsVo.add(new CommentVo(comment, childComment));
+            }
+        }
+        return commentsVo;
     }
 
     @Override
     public RespBean getMyComment(String userId) {
-        return RespBean.success( "获取成功",commentMapper.getMyComment(userId)) ;
+        return RespBean.success("获取成功", commentMapper.getMyComment(userId));
     }
 
 }

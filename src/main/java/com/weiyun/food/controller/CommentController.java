@@ -10,6 +10,7 @@ import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -19,6 +20,7 @@ import java.util.List;
  **/
 @RestController
 @RequestMapping("/comment")
+@CrossOrigin
 public class CommentController {
 
     @Autowired
@@ -27,6 +29,7 @@ public class CommentController {
     @PostMapping("/add")
     public RespBean addComment(@ApiParam(value = "parentId为被评论的评论id 直接评论文章不用填")
                                    @RequestBody Comment comment){
+        comment.setCreateTime(new Date());
         commentService.addComment(comment);
         return RespBean.success("comment",comment);
     }
@@ -37,9 +40,10 @@ public class CommentController {
         return RespBean.success("comments",comments);
     }
 
-    @PostMapping("/getMyComment" )
+    @GetMapping("/getMyComment/{userId}" )
     @ApiOperation("获取别人给自己的评论")
-    public RespBean getMyComment(@RequestParam("userId") String userId){
+    public RespBean getMyComment(@PathVariable("userId") String userId){
+        System.out.println("myComment");
         return commentService.getMyComment(userId);
     }
 }
