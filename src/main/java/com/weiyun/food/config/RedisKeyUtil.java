@@ -24,7 +24,8 @@ public class RedisKeyUtil {
         return PREFIX_USER + SPLIT + userId;
     }
 
-    // 登录的凭证
+    // 登录凭证
+    // ticket:token -> LoginTicket(int userId, String ticket, int status, Date expired)
     public static String getTicketKey(String ticket) {
         return PREFIX_TICKET + SPLIT + ticket;
     }

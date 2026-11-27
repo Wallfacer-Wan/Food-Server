@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Hadoop MapReduce 输出产物（推荐算法运行时生成，不入库）###
+src/main/java/com/weiyun/food/recommend/data/output*/

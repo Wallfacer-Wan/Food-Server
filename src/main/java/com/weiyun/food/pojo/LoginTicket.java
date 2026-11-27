@@ -18,4 +18,5 @@ public class LoginTicket {
     private String ticket;
     private int status;
     private Date expired;
+
 }
