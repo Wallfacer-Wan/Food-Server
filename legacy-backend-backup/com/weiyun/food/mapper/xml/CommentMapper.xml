@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.weiyun.food.mapper.CommentMapper">
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.weiyun.food.pojo.Comment">
+        <id column="id" property="id" />
+        <result column="nickname" property="nickname" />
+        <result column="user_id" property="userId" />
+        <result column="post_id" property="postId" />
+        <result column="content" property="content" />
+        <result column="parent_id" property="parentId" />
+        <result column="username" property="username"/>
+    </resultMap>
+    <resultMap id="getMyComment" type="com.weiyun.food.pojo.CommentVos" extends="BaseResultMap">
+        <id column="id" property="id"/>
+        <result column="title" property="posts.title"/>
+        <result column="image" property="posts.image"/>
+    </resultMap>
+    <select id="selectByPostId" resultType="com.weiyun.food.pojo.Comment">
+        select * from comment where post_id = #{id} ORDER BY create_time DESC
+    </select>
+    <select id="selectByParentId" resultType="com.weiyun.food.pojo.Comment">
+        select * from comment where parent_id = #{id}
+    </select>
+    <select id="getMyComment" resultMap="getMyComment">
+        SELECT
+        co.id,
+        co.post_id,
+        co.nickname,
+        co.username,
+        co.content,
+        co.user_id,
+        co.create_time,
+        po.title,
+        po.image
+      FROM
+        comment co,post po
+        where co.post_id=po.id
+        AND po.user_id =#{id}
+        ORDER BY co.create_time DESC
+  </select>
+</mapper>

@@ -5,64 +5,56 @@ server:
 
 spring:
   application:
-    name: food
+    name: food-server
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   servlet:
     multipart:
       max-file-size: 100MB
       max-request-size: 1000MB
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/food?useUnicode=true&characterEncoding=UTF-8&serverTimezone=GMT%2B8
+    url: ${DB_URL:jdbc:mysql://localhost:3306/food?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:123456}
     hikari:
-      pool-name: DateHikariCP
-      minimum-idle: 5
-      idle-timeout: 180000
       maximum-pool-size: 10
-      auto-commit: true
-      max-lifetime: 1800000
+      minimum-idle: 5
       connection-timeout: 30000
-  redis:
-    host: localhost
-    port: 6379
-    database: 0
-  kafka:
-    # Kafka服务地址
-    bootstrap-servers: 47.106.20.122:9092
-    consumer:
-      # 指定一个默认的组名
-      group-id: consumer-food
-      #序列化反序列化
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-serializer: org.apache.kafka.common.serialization.StringDeserializer
-      # 批量抓取
-      batch-size: 65536
-      # 缓存容量
-      buffer-memory: 524288
-    listener:
-      log-container-config: false
   data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: 0
     elasticsearch:
-      cluster-name: food
-      cluster-nodes: localhost:9300
+      uris: ${ES_URIS:http://localhost:9200}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+  flyway:
+    enabled: ${FLYWAY_ENABLED:false}
 
 mybatis-plus:
-  mapper-locations: classpath*:com/weiyun/food/mapper/xml/*.xml
-  type-aliases-package: com.weiyun.food.pojo
+  mapper-locations: classpath*:com/weiyun/food/**/mapper/xml/*.xml
+
+security:
+  jwt:
+    # 生产必须通过环境变量注入 32 字节以上 Base64 密钥
+    secret: ${JWT_SECRET:c2VjdXJlLWRldmVsb3BtZW50LXNlY3JldC1rZXktMzItYnl0ZXMtbG9uZw==}
+    expire-seconds: ${JWT_EXPIRE_SECONDS:604800}
+
+aliyun:
+  oss:
+    endpoint: ${ALIYUN_OSS_ENDPOINT:oss-cn-shenzhen.aliyuncs.com}
+    bucket: ${ALIYUN_OSS_BUCKET:weiyunjie}
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
 
 logging:
   level:
-    root: error
-#    com.jie.mapper: error
-
-aliyun:
-  endPoint: oss-cn-shenzhen.aliyuncs.com
-  urlPrefix: http://oss-cn-shenzhen.aliyuncs.com
-  accessKeyId: ${ALIYUN_ACCESS_KEY_ID:}
-  accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET:}
-  bucketName: weiyunjie
-
+    com.weiyun.food: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

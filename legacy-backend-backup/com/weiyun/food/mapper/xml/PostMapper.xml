@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.weiyun.food.mapper.PostMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.weiyun.food.pojo.Post">
+        <id column="id" property="id" />
+        <result column="title" property="title" />
+        <result column="image" property="image" />
+        <result column="user_id" property="userId" />
+        <result column="nickname" property="nickname" />
+        <result column="username" property="username"/>
+        <result column="history" property="history" />
+        <result column="content" property="content" />
+        <result column="ingredient" property="ingredient" />
+        <result column="create_time" property="createTime" />
+        <result column="likes" property="likes" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, title, image, user_id,username, nickname, history, content, ingredient, nutrition, create_time, likes
+    </sql>
+    <select id="selectByUserId" resultType="com.weiyun.food.pojo.Post">
+        select * from post where user_id = #{id}
+    </select>
+    <select id="selectByType" resultType="com.weiyun.food.pojo.Post">
+        select * from post where `type` = #{type}
+    </select>
+    <select id="selectAllBriefs" resultType="com.weiyun.food.pojo.Post">
+        select id ,title,image,user_id,nickname,username
+        from  post
+        order by id desc
+    </select>
+    <select id="selectByTitle" resultType="com.weiyun.food.pojo.Post">
+        select id,title,image,user_id,nickname,username,likes
+        from  post
+        where title like #{title}
+    </select>
+    <select id="selectBriefs" resultType="com.weiyun.food.pojo.Post">
+        select id ,title,image,user_id,nickname,username,likes,content
+        from  post
+        order by id desc
+        limit #{offset} ,#{limit}
+    </select>
+
+</mapper>

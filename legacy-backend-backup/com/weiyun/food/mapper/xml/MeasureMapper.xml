@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.weiyun.food.mapper.MeasureMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.weiyun.food.pojo.Measure">
+        <id column="id" property="id" />
+        <result column="number" property="number" />
+        <result column="content" property="content" />
+        <result column="picture" property="picture" />
+        <result column="post_id" property="postId" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, number, content, picture, post_id
+    </sql>
+
+    <insert id="insertForeach" parameterType="java.util.List" useGeneratedKeys="false">
+        insert into measure
+        ( id,`number`,content,picture,post_id )
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (
+            #{item.id},
+            #{item.number},
+            #{item.content},
+            #{item.picture},
+            #{item.postId}
+            )
+        </foreach>
+    </insert>
+    <select id="selectByPostId" resultType="com.weiyun.food.pojo.Measure">
+        select * from measure where post_id = #{id}
+    </select>
+
+    <delete id="deleteByPostId">
+        delete
+        from measure
+        where post_id = #{id}
+    </delete>
+
+</mapper>
