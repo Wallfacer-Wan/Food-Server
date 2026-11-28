@@ -3,6 +3,9 @@ package com.weiyun.food.action.service;
 import com.weiyun.food.action.enums.ActionType;
 import com.weiyun.food.common.config.RedisKeyUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.redis.core.RedisOperations;
+import org.springframework.data.redis.core.SessionCallback;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -12,10 +15,10 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * 行为服务：Redis ZSet 双向索引重写版。
+ * 行为服务：Redis ZSet 双向索引。
  *
- * <p>相比旧版改进：① 使用泛型 StringRedisTemplate，去掉裸类型转换；
- * ② 所有行为 key 加 TTL（旧版永久堆积）；③ 权重集中到 {@link ActionType}。</p>
+ * <p>写操作用 MULTI/EXEC 包成原子事务：双向 ZSet + 计数 + TTL 要么全成功要么全失败，
+ * 避免并发下出现"索引更新了但计数没更新"的半状态（旧版设计，P1 曾丢失，P1.5 恢复）。</p>
  *
  * <p>entityType：1=菜谱, 2=直播, 3=评论, 0=用户。</p>
  */
@@ -35,21 +38,34 @@ public class ActionService {
         String entityKey = keyUtil.getEntityActionKey(action, entityType, entityId);
         String userKey = keyUtil.getUserActionKey(action, userId, entityType);
         String countKey = keyUtil.getEntityUserCountKey(action, entityUserId);
+        String uid = String.valueOf(userId);
+        String eid = String.valueOf(entityId);
 
-        boolean isMember = redis.opsForZSet().score(entityKey, String.valueOf(userId)) != null;
+        boolean isMember = redis.opsForZSet().score(entityKey, uid) != null;
         boolean activate = ActionType.CLICK.getAction().equals(action) || !isMember;
         long now = System.currentTimeMillis();
+        Duration ttl = Duration.ofSeconds(RedisKeyUtil.ACTION_TTL_SECONDS);
 
-        if (activate) {
-            redis.opsForZSet().add(entityKey, String.valueOf(userId), now);
-            redis.opsForZSet().add(userKey, String.valueOf(entityId), now);
-            redis.opsForValue().increment(countKey);
-        } else {
-            redis.opsForZSet().remove(entityKey, String.valueOf(userId));
-            redis.opsForZSet().remove(userKey, String.valueOf(entityId));
-            redis.opsForValue().decrement(countKey);
-        }
-        expire(entityKey, userKey, countKey);
+        redis.execute(new SessionCallback<Object>() {
+            @Override
+            @SuppressWarnings({"unchecked", "rawtypes"})
+            public Object execute(RedisOperations operations) throws DataAccessException {
+                operations.multi();
+                if (activate) {
+                    operations.opsForZSet().add(entityKey, uid, now);
+                    operations.opsForZSet().add(userKey, eid, now);
+                    operations.opsForValue().increment(countKey);
+                } else {
+                    operations.opsForZSet().remove(entityKey, uid);
+                    operations.opsForZSet().remove(userKey, eid);
+                    operations.opsForValue().decrement(countKey);
+                }
+                operations.expire(entityKey, ttl);
+                operations.expire(userKey, ttl);
+                operations.expire(countKey, ttl);
+                return operations.exec();
+            }
+        });
         return activate ? 1 : 0;
     }
 
@@ -95,12 +111,5 @@ public class ActionService {
     /** 取对某实体产生行为的用户 ID 列表（按时间倒序）。 */
     public Set<String> entityActors(String action, int entityType, long entityId) {
         return redis.opsForZSet().reverseRange(keyUtil.getEntityActionKey(action, entityType, entityId), 0, -1);
-    }
-
-    private void expire(String... keys) {
-        Duration ttl = Duration.ofSeconds(RedisKeyUtil.ACTION_TTL_SECONDS);
-        for (String key : keys) {
-            redis.expire(key, ttl);
-        }
     }
 }

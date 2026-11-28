@@ -114,6 +114,31 @@ class AuthServiceTest {
         assertEquals("jwt-token", vo.getToken());
         assertEquals("alice", vo.getUser().getUsername());
         assertEquals("Alice", vo.getUser().getNickname());
-        verify(valueOperations).set(eq(keyUtil.getUserCacheKey(1L)), anyString(), any(Duration.class));
+
+        var captor = org.mockito.ArgumentCaptor.forClass(String.class);
+        verify(valueOperations).set(eq(keyUtil.getUserCacheKey(1L)), captor.capture(), any(Duration.class));
+        assertFalse(captor.getValue().contains(user.getPassword()), "缓存 JSON 不得包含 password hash");
+        assertFalse(captor.getValue().contains("\"password\""), "缓存 JSON 不得包含 password 字段");
+    }
+
+    @Test
+    void logout_writesJtiToBlacklistWithRemainingTTL() {
+        when(jwtTokenProvider.isValid("jwt-token")).thenReturn(true);
+        when(jwtTokenProvider.remainingMillis("jwt-token")).thenReturn(3600_000L);
+        when(jwtTokenProvider.getJti("jwt-token")).thenReturn("jti-123");
+
+        authService.logout("jwt-token");
+
+        verify(valueOperations).set(
+                eq(keyUtil.getJwtBlacklistKey("jti-123")), eq("1"), eq(Duration.ofMillis(3600_000L)));
+    }
+
+    @Test
+    void logout_ignoresInvalidToken() {
+        when(jwtTokenProvider.isValid("bad")).thenReturn(false);
+
+        authService.logout("bad");
+
+        verify(valueOperations, never()).set(anyString(), anyString(), any(Duration.class));
     }
 }

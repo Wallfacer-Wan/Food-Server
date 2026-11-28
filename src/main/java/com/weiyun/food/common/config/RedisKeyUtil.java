@@ -17,6 +17,7 @@ public class RedisKeyUtil {
 
     private static final String ACTION_PREFIX = "action:";
     private static final String USER_CACHE = "user:cache:";
+    private static final String JWT_BLACKLIST = "jwt:blacklist:";
     /** 行为数据保留 30 天，避免旧版永久堆积。 */
     public static final long ACTION_TTL_SECONDS = 30L * 24 * 3600;
 
@@ -34,5 +35,9 @@ public class RedisKeyUtil {
 
     public String getUserCacheKey(long userId) {
         return USER_CACHE + userId;
+    }
+
+    public String getJwtBlacklistKey(String jti) {
+        return JWT_BLACKLIST + jti;
     }
 }

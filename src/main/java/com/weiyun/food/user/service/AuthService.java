@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.time.Duration;
 
@@ -82,10 +83,32 @@ public class AuthService {
         return toVO(findUserById(userId));
     }
 
+    /** 注销：把 token 的 jti 写入黑名单，TTL 与 token 剩余有效期一致。 */
+    public void logout(String token) {
+        if (!StringUtils.hasText(token) || !jwtTokenProvider.isValid(token)) {
+            return;
+        }
+        long remain = jwtTokenProvider.remainingMillis(token);
+        if (remain <= 0) {
+            return;
+        }
+        redisTemplate.opsForValue().set(
+                keyUtil.getJwtBlacklistKey(jwtTokenProvider.getJti(token)), "1", Duration.ofMillis(remain));
+    }
+
     private void cacheUser(User user) {
         String key = keyUtil.getUserCacheKey(user.getId());
         try {
-            String json = objectMapper.writeValueAsString(user);
+            // 脱敏副本入缓存：password / token 永不落到 Redis，避免 hash 泄露到缓存层
+            User safe = new User();
+            safe.setId(user.getId());
+            safe.setUsername(user.getUsername());
+            safe.setNickname(user.getNickname());
+            safe.setImage(user.getImage());
+            safe.setFan(user.getFan());
+            safe.setAttention(user.getAttention());
+            safe.setCreateTime(user.getCreateTime());
+            String json = objectMapper.writeValueAsString(safe);
             redisTemplate.opsForValue().set(key, json, Duration.ofHours(1));
         } catch (JsonProcessingException ignored) {
             // 缓存失败不影响主流程

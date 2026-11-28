@@ -40,4 +40,14 @@ public class AuthController {
     public RespBean<UserVO> me(@CurrentUser Long userId) {
         return RespBean.ok(authService.getUserVO(userId));
     }
+
+    @PostMapping("/logout")
+    public RespBean<Void> logout(
+            @org.springframework.web.bind.annotation.RequestHeader(value = "Authorization", required = false)
+            String authorization) {
+        String token = authorization != null && authorization.startsWith("Bearer ")
+                ? authorization.substring(7) : authorization;
+        authService.logout(token);
+        return RespBean.ok();
+    }
 }

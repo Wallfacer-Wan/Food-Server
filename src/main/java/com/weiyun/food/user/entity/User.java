@@ -1,5 +1,6 @@
 package com.weiyun.food.user.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -20,6 +21,8 @@ public class User implements Serializable {
 
     private String username;
 
+    /** 密码哈希：任何 JSON 序列化路径都不得输出（缓存/接口统一防泄露）。 */
+    @JsonIgnore
     private String password;
 
     private String nickname;
