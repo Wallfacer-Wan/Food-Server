@@ -35,6 +35,22 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
 
+# 搜索域配置（ES 7.x + IK 分词，走 REST API）
+search:
+  es:
+    uris: ${ES_URIS:http://localhost:9200}
+    index: ${ES_INDEX:food_posts}
+    connect-timeout-ms: ${ES_CONNECT_TIMEOUT:3000}
+    read-timeout-ms: ${ES_READ_TIMEOUT:5000}
+    reindex-on-start: ${ES_REINDEX_ON_START:true}
+  synonyms:
+    # 食材同义词组：查询扩展用，命中任一别名则扩展整组（逗号分隔）
+    - "番茄,西红柿,蕃茄"
+    - "土豆,马铃薯,洋芋"
+    - "鸡蛋,蛋"
+    - "玉米,苞谷,苞米"
+    - "茄子,矮瓜"
+
 mybatis-plus:
   mapper-locations: classpath*:com/weiyun/food/**/mapper/xml/*.xml
 

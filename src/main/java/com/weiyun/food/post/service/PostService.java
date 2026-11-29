@@ -14,6 +14,7 @@ import com.weiyun.food.post.entity.Post;
 import com.weiyun.food.post.mapper.MeasureMapper;
 import com.weiyun.food.post.mapper.PostMapper;
 import com.weiyun.food.post.vo.PostVO;
+import com.weiyun.food.search.service.PostIndexService;
 import com.weiyun.food.user.entity.User;
 import com.weiyun.food.user.service.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,7 @@ public class PostService {
     private final MeasureMapper measureMapper;
     private final AuthService authService;
     private final ObjectMapper objectMapper;
+    private final PostIndexService postIndexService;
 
     /** 发帖：食材 JSON 入库，步骤逐条入库，作者信息从当前用户带入。 */
     @Transactional(rollbackFor = Exception.class)
@@ -65,6 +67,8 @@ public class PostService {
                 measureMapper.insert(m);
             }
         }
+        // 双写 ES 索引（容错，失败不影响发帖主流程）
+        postIndexService.upsert(post);
         return postId;
     }
 
@@ -110,6 +114,7 @@ public class PostService {
         }
         measureMapper.deleteByPostId(postId);
         postMapper.deleteById(postId);
+        postIndexService.delete(postId);
     }
 
     private PostVO assemble(Post post) {
