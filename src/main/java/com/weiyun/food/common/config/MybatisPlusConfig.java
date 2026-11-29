@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
  * MyBatis-Plus 配置：分页插件 + Mapper 扫描。
  */
 @Configuration
-@MapperScan("com.weiyun.food.mapper")
+@MapperScan("com.weiyun.food.**.mapper")
 public class MybatisPlusConfig {
 
     @Bean
